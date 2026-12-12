@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>vzug-appliance-card – mockup</title>
+<style>
+  :root {
+    --bg: #111111;
+    --card: #1c1c1c;
+    --border: #2c2c2c;
+    --text: #e1e1e1;
+    --text2: #9b9b9b;
+    --primary: #03a9f4;
+    --running: #03a9f4;
+    --dry: #ff9800;
+    --ok: #4caf50;
+    --warn: #ffb300;
+    --off: #6f6f6f;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Inter", "Roboto", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page { width: 1000px; padding: 28px; }
+  .title { display: flex; align-items: baseline; gap: 12px; margin: 0 4px 20px; }
+  .title h1 { font-size: 20px; font-weight: 600; margin: 0; }
+  .title span { color: var(--text2); font-size: 13px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  .label { color: var(--text2); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; margin: 0 4px 8px; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px; position: relative; overflow: hidden;
+  }
+  .head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .head .name { font-size: 18px; font-weight: 600; line-height: 1.2; }
+  .head .model { color: var(--text2); font-size: 12px; }
+  .badge {
+    margin-left: auto; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+    display: flex; align-items: center; gap: 6px; white-space: nowrap;
+  }
+  .badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .badge.run { color: var(--running); background: rgba(3,169,244,.14); }
+  .badge.dry { color: var(--dry); background: rgba(255,152,0,.14); }
+  .badge.off { color: var(--text2); background: rgba(255,255,255,.07); }
+  .badge.done { color: var(--ok); background: rgba(76,175,80,.14); }
+
+  .body { display: flex; gap: 18px; align-items: center; }
+  .art { flex: 0 0 120px; }
+  .info { flex: 1; min-width: 0; }
+  .program { font-size: 17px; font-weight: 600; }
+  .status { color: var(--text2); font-size: 13px; margin-top: 2px; }
+  .time { display: flex; align-items: baseline; gap: 10px; margin-top: 12px; }
+  .time .left { font-size: 34px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .time .left small { font-size: 14px; font-weight: 500; color: var(--text2); margin-left: 2px; }
+  .time .end { color: var(--text2); font-size: 13px; }
+  .bar { height: 6px; border-radius: 3px; background: rgba(255,255,255,.08); margin-top: 10px; overflow: hidden; }
+  .bar > div { height: 100%; border-radius: 3px; }
+  .phases { display: flex; justify-content: space-between; font-size: 11px; color: var(--text2); margin-top: 6px; }
+  .phases .on { color: var(--text); font-weight: 600; }
+
+  .foot { display: flex; align-items: center; gap: 8px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); flex-wrap: wrap; }
+  .chip { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--text2); padding: 5px 9px; border-radius: 8px; background: rgba(255,255,255,.05); }
+  .chip svg { width: 14px; height: 14px; fill: currentColor; }
+  .btn { margin-left: auto; font-size: 13px; font-weight: 600; padding: 7px 14px; border-radius: 8px; border: 1px solid var(--border); color: var(--text); background: rgba(255,255,255,.04); }
+  .btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+  .alert { display: flex; gap: 8px; align-items: center; margin-top: 12px; padding: 8px 10px; border-radius: 8px; font-size: 12.5px; background: rgba(255,179,0,.12); color: var(--warn); }
+  .alert svg { width: 16px; height: 16px; fill: currentColor; flex: none; }
+
+  .tag { position: absolute; top: 0; right: 0; font-size: 10px; font-weight: 700; letter-spacing: .06em; padding: 3px 8px; background: #333; color: var(--text2); border-bottom-left-radius: 8px; }
+
+  /* animations */
+  .spin-fast { animation: spin 1.5s linear infinite; transform-origin: 60px 78px; transform-box: view-box; }
+  .spin-slow { animation: spin 3s linear infinite; transform-origin: 60px 78px; transform-box: view-box; }
+  .wave { animation: wave 3s linear infinite; }
+  .shake { animation: shake .25s ease-in-out infinite alternate; transform-origin: 60px 140px; transform-box: view-box; }
+  .heat { animation: heat 1.5s ease-in-out infinite; }
+  .spray { animation: spray 1s ease-in-out infinite; }
+  .spray.b { animation-delay: -.5s; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes wave { from { transform: translateX(0); } to { transform: translateX(-60px); } }
+  @keyframes shake { from { transform: translateX(-.6px); } to { transform: translateX(.6px); } }
+  @keyframes heat { 0%,100% { opacity: .25; } 50% { opacity: .9; } }
+  @keyframes spray { 0%,100% { opacity: .15; } 50% { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+
+  .note { color: var(--text2); font-size: 12px; margin: 18px 4px 0; line-height: 1.5; }
+  .note code { color: var(--text); background: rgba(255,255,255,.06); padding: 1px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="title">
+    <h1>vzug-appliance-card</h1>
+    <span>Mockup, rough idea only. Values are examples.</span>
+  </div>
+
+  <div class="grid">
+
+    <!-- Washer running -->
+    <div>
+      <div class="label">Washing machine · running</div>
+      <div class="card">
+        <div class="head">
+          <div>
+            <div class="name">Washing machine</div>
+            <div class="model">AdoraWash V4000</div>
+          </div>
+          <div class="badge run">Running</div>
+        </div>
+        <div class="body">
+          <div class="art">
+            <svg viewBox="0 0 120 150" width="120" height="150">
+              <g class="shake">
+                <rect x="6" y="4" width="108" height="140" rx="12" fill="#2b2f33" stroke="#3a3f44"/>
+                <rect x="6" y="4" width="108" height="26" rx="12" fill="#33383d"/>
+                <rect x="6" y="22" width="108" height="8" fill="#33383d"/>
+                <rect x="16" y="11" width="34" height="12" rx="3" fill="#0b1a22"/>
+                <text x="33" y="20.5" font-size="8" fill="#4fc3f7" text-anchor="middle" font-family="Inter">0:42</text>
+                <circle cx="92" cy="17" r="5" fill="#03a9f4"/>
+                <circle cx="60" cy="78" r="40" fill="#1a1d20" stroke="#4a5056" stroke-width="5"/>
+                <clipPath id="w-glass"><circle cx="60" cy="78" r="33"/></clipPath>
+                <g clip-path="url(#w-glass)">
+                  <rect x="20" y="40" width="80" height="80" fill="#14181b"/>
+                  <g class="wave">
+                    <path d="M0 88 q7.5 -5 15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 V130 H0 Z" fill="rgba(3,169,244,.45)"/>
+                  </g>
+                  <g class="spin-fast">
+                    <circle cx="60" cy="78" r="30" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="2" stroke-dasharray="3 5"/>
+                    <ellipse cx="60" cy="56" rx="11" ry="6" fill="#e57373"/>
+                    <ellipse cx="80" cy="88" rx="9" ry="6" fill="#fff59d" transform="rotate(40 80 88)"/>
+                    <ellipse cx="42" cy="92" rx="10" ry="6" fill="#90caf9" transform="rotate(-30 42 92)"/>
+                    <rect x="56" y="76" width="8" height="4" rx="2" fill="rgba(255,255,255,.25)"/>
+                  </g>
+                </g>
+                <circle cx="60" cy="78" r="33" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1"/>
+                <path d="M38 62 a28 28 0 0 1 16 -14" stroke="rgba(255,255,255,.25)" stroke-width="3" fill="none" stroke-linecap="round"/>
+              </g>
+            </svg>
+          </div>
+          <div class="info">
+            <div class="program">Cottons 60°</div>
+            <div class="status">Rinsing</div>
+            <div class="time">
+              <div class="left">0:42<small>h</small></div>
+              <div class="end">ends 12:25</div>
+            </div>
+            <div class="bar"><div style="width:64%;background:var(--running)"></div></div>
+          </div>
+        </div>
+        <div class="foot">
+          <div class="chip"><svg viewBox="0 0 24 24"><path d="M12 2c-5 6-7 9.5-7 13a7 7 0 0 0 14 0c0-3.5-2-7-7-13z"/></svg>OptiDos 1: 78 %</div>
+          <div class="chip"><svg viewBox="0 0 24 24"><path d="M12 2c-5 6-7 9.5-7 13a7 7 0 0 0 14 0c0-3.5-2-7-7-13z"/></svg>OptiDos 2: 35 %</div>
+          <div class="btn">Stop</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dryer running -->
+    <div>
+      <div class="label">Dryer · running</div>
+      <div class="card">
+        <div class="head">
+          <div>
+            <div class="name">Dryer</div>
+            <div class="model">AdoraDry V4000</div>
+          </div>
+          <div class="badge dry">Drying</div>
+        </div>
+        <div class="body">
+          <div class="art">
+            <svg viewBox="0 0 120 150" width="120" height="150">
+              <rect x="6" y="4" width="108" height="140" rx="12" fill="#2b2f33" stroke="#3a3f44"/>
+              <rect x="6" y="4" width="108" height="26" rx="12" fill="#33383d"/>
+              <rect x="6" y="22" width="108" height="8" fill="#33383d"/>
+              <rect x="16" y="11" width="34" height="12" rx="3" fill="#221608"/>
+              <text x="33" y="20.5" font-size="8" fill="#ffb74d" text-anchor="middle" font-family="Inter">0:22</text>
+              <circle cx="92" cy="17" r="5" fill="#ff9800"/>
+              <circle cx="60" cy="78" r="40" fill="#1a1d20" stroke="#4a5056" stroke-width="5"/>
+              <clipPath id="d-glass"><circle cx="60" cy="78" r="33"/></clipPath>
+              <g clip-path="url(#d-glass)">
+                <rect x="20" y="40" width="80" height="80" fill="#1b1611"/>
+                <circle class="heat" cx="60" cy="78" r="33" fill="url(#d-heat)"/>
+                <radialGradient id="d-heat"><stop offset="0" stop-color="rgba(255,152,0,.35)"/><stop offset="1" stop-color="rgba(255,152,0,0)"/></radialGradient>
+                <g class="spin-slow">
+                  <ellipse cx="60" cy="54" rx="12" ry="6" fill="#ce93d8"/>
+                  <ellipse cx="82" cy="86" rx="10" ry="6" fill="#80cbc4" transform="rotate(50 82 86)"/>
+                  <ellipse cx="40" cy="90" rx="11" ry="6" fill="#ffcc80" transform="rotate(-35 40 90)"/>
+                  <ellipse cx="62" cy="100" rx="8" ry="5" fill="#b0bec5"/>
+                </g>
+              </g>
+              <circle cx="60" cy="78" r="33" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1"/>
+              <path d="M38 62 a28 28 0 0 1 16 -14" stroke="rgba(255,255,255,.25)" stroke-width="3" fill="none" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="info">
+            <div class="program">Extra dry</div>
+            <div class="status">Drying · dryness: normal dry</div>
+            <div class="time">
+              <div class="left">0:22<small>h</small></div>
+              <div class="end">ends 12:05</div>
+            </div>
+            <div class="bar"><div style="width:78%;background:var(--dry)"></div></div>
+          </div>
+        </div>
+        <div class="foot">
+          <div class="chip"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>1.4 kWh this program</div>
+          <div class="btn">Stop</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Washer off -->
+    <div>
+      <div class="label">Washing machine · off / idle</div>
+      <div class="card">
+        <div class="head">
+          <div>
+            <div class="name">Washing machine</div>
+            <div class="model">AdoraWash V4000</div>
+          </div>
+          <div class="badge off">Off</div>
+        </div>
+        <div class="body">
+          <div class="art" style="opacity:.45">
+            <svg viewBox="0 0 120 150" width="120" height="150">
+              <rect x="6" y="4" width="108" height="140" rx="12" fill="#2b2f33" stroke="#3a3f44"/>
+              <rect x="6" y="4" width="108" height="26" rx="12" fill="#33383d"/>
+              <rect x="6" y="22" width="108" height="8" fill="#33383d"/>
+              <rect x="16" y="11" width="34" height="12" rx="3" fill="#15181a"/>
+              <circle cx="92" cy="17" r="5" fill="#555"/>
+              <circle cx="60" cy="78" r="40" fill="#1a1d20" stroke="#4a5056" stroke-width="5"/>
+              <circle cx="60" cy="78" r="33" fill="#14181b" stroke="rgba(255,255,255,.12)"/>
+              <path d="M38 62 a28 28 0 0 1 16 -14" stroke="rgba(255,255,255,.25)" stroke-width="3" fill="none" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="info">
+            <div class="program" style="color:var(--text2)">No program</div>
+            <div class="status">Last: Eco 40–60 · finished 09:12</div>
+            <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+              <div class="chip"><svg viewBox="0 0 24 24"><path d="M12 2c-5 6-7 9.5-7 13a7 7 0 0 0 14 0c0-3.5-2-7-7-13z"/></svg>48 L</div>
+              <div class="chip"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>0.7 kWh</div>
+            </div>
+          </div>
+        </div>
+        <div class="foot">
+          <div class="chip">Last month: 9.8 kWh</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dishwasher (later) -->
+    <div>
+      <div class="label">Dishwasher · later PR, same card</div>
+      <div class="card">
+        <div class="tag">LATER</div>
+        <div class="head">
+          <div>
+            <div class="name">Dishwasher</div>
+            <div class="model">AdoraDish V6000</div>
+          </div>
+          <div class="badge run" style="margin-right:44px">Running</div>
+        </div>
+        <div class="body">
+          <div class="art">
+            <svg viewBox="0 0 120 150" width="120" height="150">
+              <rect x="6" y="4" width="108" height="140" rx="10" fill="#2b2f33" stroke="#3a3f44"/>
+              <rect x="6" y="4" width="108" height="18" rx="10" fill="#33383d"/>
+              <rect x="6" y="14" width="108" height="8" fill="#33383d"/>
+              <rect x="44" y="9" width="32" height="8" rx="2" fill="#0b1a22"/>
+              <rect x="16" y="30" width="88" height="104" rx="6" fill="#14181b"/>
+              <!-- upper rack: glasses -->
+              <line x1="20" y1="66" x2="100" y2="66" stroke="#4a5056" stroke-width="2"/>
+              <path d="M30 64 l3 -16 h8 l3 16 z M52 64 l3 -16 h8 l3 16 z M74 64 l3 -16 h8 l3 16 z" fill="rgba(144,202,249,.35)"/>
+              <!-- lower rack: plates -->
+              <line x1="20" y1="124" x2="100" y2="124" stroke="#4a5056" stroke-width="2"/>
+              <rect x="28" y="92" width="6" height="30" rx="3" fill="#cfd8dc"/>
+              <rect x="40" y="92" width="6" height="30" rx="3" fill="#cfd8dc"/>
+              <rect x="52" y="92" width="6" height="30" rx="3" fill="#cfd8dc"/>
+              <rect x="64" y="92" width="6" height="30" rx="3" fill="#cfd8dc"/>
+              <rect x="80" y="100" width="14" height="22" rx="3" fill="#a1887f"/>
+              <!-- spray -->
+              <g fill="#4fc3f7">
+                <g class="spray"><circle cx="34" cy="80" r="1.6"/><circle cx="58" cy="76" r="1.6"/><circle cx="82" cy="80" r="1.6"/><circle cx="46" cy="84" r="1.2"/><circle cx="70" cy="84" r="1.2"/></g>
+                <g class="spray b"><circle cx="40" cy="76" r="1.2"/><circle cx="64" cy="82" r="1.6"/><circle cx="88" cy="76" r="1.2"/><circle cx="28" cy="84" r="1.2"/><circle cx="52" cy="78" r="1.6"/></g>
+              </g>
+              <line x1="30" y1="86" x2="90" y2="86" stroke="#6f7881" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="info">
+            <div class="program">Eco</div>
+            <div class="status">Main wash · Steamfinish</div>
+            <div class="time">
+              <div class="left">1:15<small>h</small></div>
+              <div class="end">ends 13:58</div>
+            </div>
+            <div class="bar"><div style="width:40%;background:var(--running)"></div></div>
+            <div class="alert"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2zm12-3h-2v-2h2zm0-4h-2v-4h2z"/></svg>Refill rinse aid</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="note">
+    Config: <code>type: custom:vzug-appliance-card</code> + <code>device: &lt;device_id&gt;</code>. The card picks program, status, time left, end time and the type-specific entities of that device by <code>translation_key</code>.
+    Labels use the Home Assistant language; the illustration is chosen by appliance type; animations stop when the appliance is idle and with <code>prefers-reduced-motion</code>.
+  </div>
+</div>
+</body>
+</html>
